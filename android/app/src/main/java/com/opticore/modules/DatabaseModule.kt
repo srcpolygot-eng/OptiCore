@@ -13,7 +13,7 @@ import com.facebook.react.bridge.WritableMap
  * SQLite-backed local storage for recent activity and app settings.
  * Uses the platform database; no third-party dependency required.
  */
-class DatabaseModule(reactContext: ReactApplicationContext) :
+class DatabaseModule(private val reactContext: ReactApplicationContext) :
     ReactContextBaseJavaModule(reactContext) {
 
   override fun getName(): String = "Database"

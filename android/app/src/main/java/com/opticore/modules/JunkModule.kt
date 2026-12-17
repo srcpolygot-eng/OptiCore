@@ -23,7 +23,7 @@ import java.io.File
  * directly; the UI points users at the official system settings screens for
  * those. Nothing is deleted without explicit user confirmation in the UI.
  */
-class JunkModule(reactContext: ReactApplicationContext) :
+class JunkModule(private val reactContext: ReactApplicationContext) :
     ReactContextBaseJavaModule(reactContext) {
 
   override fun getName(): String = "Junk"

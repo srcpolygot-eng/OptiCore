@@ -37,7 +37,7 @@ import java.io.FileOutputStream
  * the user has granted Usage Access AND the platform API exists; otherwise
  * the module honestly reports "unavailable" instead of inventing numbers.
  */
-class AppManagerModule(reactContext: ReactApplicationContext) :
+class AppManagerModule(private val reactContext: ReactApplicationContext) :
     ReactContextBaseJavaModule(reactContext) {
 
   override fun getName(): String = "Apps"

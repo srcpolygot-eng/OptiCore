@@ -19,7 +19,7 @@ import java.io.File
  * Real device telemetry: battery, memory, CPU and build information.
  * Every value is read from the platform; nothing is simulated.
  */
-class DeviceHealthModule(reactContext: ReactApplicationContext) :
+class DeviceHealthModule(private val reactContext: ReactApplicationContext) :
     ReactContextBaseJavaModule(reactContext) {
 
   override fun getName(): String = "DeviceHealth"

@@ -33,7 +33,7 @@ import java.io.File
  * remove, the system ACTION_DELETE confirmation dialog otherwise, and an
  * explicit user-granted SAF tree for folder operations.
  */
-class StorageModule(reactContext: ReactApplicationContext) :
+class StorageModule(private val reactContext: ReactApplicationContext) :
     ReactContextBaseJavaModule(reactContext) {
 
   override fun getName(): String = "Storage"

@@ -25,7 +25,7 @@ import java.security.MessageDigest
  * threshold. Nothing is ever deleted by this module; deletion always goes
  * through the storage module after explicit user confirmation in the UI.
  */
-class DuplicateModule(reactContext: ReactApplicationContext) :
+class DuplicateModule(private val reactContext: ReactApplicationContext) :
     ReactContextBaseJavaModule(reactContext) {
 
   override fun getName(): String = "Duplicates"
