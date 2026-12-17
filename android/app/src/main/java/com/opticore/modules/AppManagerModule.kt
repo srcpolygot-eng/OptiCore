@@ -189,7 +189,7 @@ class AppManagerModule(private val reactContext: ReactApplicationContext) :
     try {
       val intent = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
       intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-      currentActivity?.startActivity(intent)
+      reactContext.currentActivity?.startActivity(intent)
           ?: reactContext.startActivity(intent)
       promise.resolve(true)
     } catch (e: Exception) {
@@ -278,7 +278,7 @@ class AppManagerModule(private val reactContext: ReactApplicationContext) :
               Uri.parse("package:$packageName"),
           )
       intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-      currentActivity?.startActivity(intent)
+      reactContext.currentActivity?.startActivity(intent)
           ?: reactContext.startActivity(intent)
       promise.resolve(true)
     } catch (e: Exception) {
@@ -295,7 +295,7 @@ class AppManagerModule(private val reactContext: ReactApplicationContext) :
     try {
       val intent = Intent(Intent.ACTION_DELETE, Uri.parse("package:$packageName"))
       intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-      currentActivity?.startActivity(intent)
+      reactContext.currentActivity?.startActivity(intent)
           ?: reactContext.startActivity(intent)
       promise.resolve(true)
     } catch (e: Exception) {

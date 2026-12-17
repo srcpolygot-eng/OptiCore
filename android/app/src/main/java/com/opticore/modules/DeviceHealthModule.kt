@@ -160,13 +160,14 @@ class DeviceHealthModule(private val reactContext: ReactApplicationContext) :
   /** Parses the first "Field : value" line of /proc/cpuinfo, if present. */
   private fun readCpuInfoField(field: String): String? =
       try {
-        File("/proc/cpuinfo").forEachLine { line ->
-          val parts = line.split(":", limit = 2)
-          if (parts.size == 2 && parts[0].trim().equals(field, ignoreCase = true)) {
-            return parts[1].trim()
-          }
-        }
-        null
+        File("/proc/cpuinfo")
+            .readLines()
+            .firstOrNull { line ->
+              val parts = line.split(":", limit = 2)
+              parts.size == 2 &&
+                  parts[0].trim().equals(field, ignoreCase = true)
+            }
+            ?.let { it.split(":", limit = 2)[1].trim() }
       } catch (e: Exception) {
         null
       }

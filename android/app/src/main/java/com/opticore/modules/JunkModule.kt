@@ -213,7 +213,7 @@ class JunkModule(private val reactContext: ReactApplicationContext) :
           )?.use { cursor ->
             var count = 0
             while (cursor.moveToNext() && count < safeLimit) {
-              items.add(MediaUtils.mapItem(cursor, uri))
+              items.pushMap(MediaUtils.mapItem(cursor, uri))
               count++
             }
           }

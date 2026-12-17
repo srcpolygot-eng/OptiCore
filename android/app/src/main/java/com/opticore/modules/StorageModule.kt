@@ -67,7 +67,7 @@ class StorageModule(private val reactContext: ReactApplicationContext) :
           }
         }
 
-        override fun onNewIntent(activity: Activity, intent: Intent) {}
+        override fun onNewIntent(intent: Intent) {}
       }
 
   init {
@@ -132,7 +132,7 @@ class StorageModule(private val reactContext: ReactApplicationContext) :
 
   @ReactMethod
   fun requestPermissions(perms: ReadableArray, promise: Promise) {
-    val activity = currentActivity
+    val activity = reactContext.currentActivity
     if (activity == null) {
       promise.reject("E_NO_ACTIVITY", "No active activity to request permissions")
       return
@@ -140,7 +140,10 @@ class StorageModule(private val reactContext: ReactApplicationContext) :
     try {
       val list = ArrayList<String>()
       for (i in 0 until perms.size()) {
-        list.add(perms.getString(i))
+        val permission = perms.getString(i)
+        if (permission != null) {
+          list.add(permission)
+        }
       }
       ActivityCompat.requestPermissions(activity, list.toTypedArray(), 1001)
       val map = Arguments.createMap()
@@ -164,7 +167,7 @@ class StorageModule(private val reactContext: ReactApplicationContext) :
             )
           }
       intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-      currentActivity?.startActivity(intent)
+      reactContext.currentActivity?.startActivity(intent)
           ?: reactContext.startActivity(intent)
       promise.resolve(true)
     } catch (e: Exception) {
@@ -333,7 +336,7 @@ class StorageModule(private val reactContext: ReactApplicationContext) :
   @ReactMethod
   fun requestSystemDelete(uri: String, mime: String?, promise: Promise) {
     try {
-      val activity = currentActivity
+      val activity = reactContext.currentActivity
       if (activity == null) {
         promise.reject("E_NO_ACTIVITY", "No active activity")
         return
@@ -356,7 +359,7 @@ class StorageModule(private val reactContext: ReactApplicationContext) :
   @ReactMethod
   fun openInSystem(uri: String, mime: String?, promise: Promise) {
     try {
-      val activity = currentActivity
+      val activity = reactContext.currentActivity
       if (activity == null) {
         promise.reject("E_NO_ACTIVITY", "No active activity")
         return
@@ -379,7 +382,7 @@ class StorageModule(private val reactContext: ReactApplicationContext) :
 
   @ReactMethod
   fun openTreePicker(promise: Promise) {
-    val activity = currentActivity
+    val activity = reactContext.currentActivity
     if (activity == null) {
       promise.reject("E_NO_ACTIVITY", "No active activity")
       return

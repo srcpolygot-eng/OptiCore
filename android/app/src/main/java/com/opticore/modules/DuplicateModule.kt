@@ -6,7 +6,7 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.provider.MediaStore
 import com.facebook.react.bridge.Arguments
-import com.facebook.react.bridge.DeviceEventManager
+import com.facebook.react.modules.core.DeviceEventManagerModule
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.ReactContextBaseJavaModule
@@ -37,7 +37,7 @@ class DuplicateModule(private val reactContext: ReactApplicationContext) :
       map.putInt("done", done)
       map.putInt("total", total)
       reactContext
-          .getJSModule(DeviceEventManager.RCTDeviceEventEmitter::class.java)
+          .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter::class.java)
           .emit("OptiCoreScanProgress", map)
     } catch (e: Exception) {
       // Emitter unavailable (app backgrounding); progress is best effort.
